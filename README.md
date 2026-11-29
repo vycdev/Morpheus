@@ -39,7 +39,8 @@ Example commands: `leaderboard`, `leaderboardpast`, `globalleaderboard`, `global
 ### Quotes and level-up messages
 
 Quotes
-- Morpheus includes a full quotes subsystem: users can submit text quotes that are stored per-guild (or globally when a guild opts into global quotes).
+- Members can submit text quotes with `addquote` once they reach the server's minimum level, which defaults to 5. Administrators bypass the level requirement and can change it with `setquoteminlevel <level>`. Set it to 0 to let members submit at any level.
+- Quotes are stored per guild and can be shared globally by guilds that opt in.
 - Submissions may require approval: a configurable approvals channel can be set per guild and add/remove requests post an approval message with interactive buttons so members can vote. Approval thresholds (add/remove required approvals) are configurable.
 - Administrators may bypass approvals or force-approve/remove when permitted. Quotes support upvote/downvote and numeric rating commands; aggregated scores are used by commands like `quoteoftheday`, `quoteoftheweek`, `quoteofthemonth`, and the `listquotes` / `listquotesglobal` listings.
 
