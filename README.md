@@ -11,6 +11,12 @@ A full, auto-generated list of bot commands and metadata is available in the rep
 
 Click the link to view command summaries, aliases, parameters, and rate limits.
 
+## Create a custom emoji from an image
+
+Attach an image to a message with `!addemoji happy_cat`, or reply to a message containing an image attachment or a Discord image preview with the same command. Replace `!` with your server's command prefix if it differs. Omit the name to use the filename when possible. Morpheus adds a numeric suffix if the name is already taken.
+
+Both you and Morpheus need the Create Expressions permission in the server. Still images are converted to PNG and scaled to fit within 128 × 128 pixels. Animated GIF and WebP files keep their frames and must be 256 KiB or smaller.
+
 ## Notable characteristics
 
 ### A deeply nuanced XP system (arguably the most advanced of any Discord bot)
