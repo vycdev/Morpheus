@@ -58,9 +58,14 @@ internal static partial class SubscriptionInputParser
                 int queryIndex = line.IndexOf('?');
                 bool sawPathComma = false;
                 for (int commaIndex = line.IndexOf(',');
-                     commaIndex > 0 && (queryIndex < 0 || commaIndex < queryIndex);
+                     commaIndex > 0;
                      commaIndex = line.IndexOf(',', commaIndex + 1))
                 {
+                    // Inside a query, only a comma preceded by whitespace can introduce a name.
+                    bool explicitSeparator = char.IsWhiteSpace(line[commaIndex - 1]);
+                    if (queryIndex >= 0 && commaIndex > queryIndex && !explicitSeparator)
+                        continue;
+
                     string candidateUrl = line[..commaIndex].Trim();
                     // Once a whitespace-separated name has begun, its commas
                     // cannot introduce a second display name.
@@ -69,7 +74,7 @@ internal static partial class SubscriptionInputParser
 
                     // Whitespace before a CSV comma makes the delimiter explicit,
                     // even when the complete URL itself contains commas.
-                    if (char.IsWhiteSpace(line[commaIndex - 1]) && IsHttpUrl(candidateUrl))
+                    if (explicitSeparator && IsHttpUrl(candidateUrl))
                     {
                         separatorIndex = commaIndex;
                         break;
