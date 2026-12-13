@@ -88,6 +88,9 @@ public class SubscriptionInputParserTests
     [Theory]
     [InlineData("https://example.com/feed.xml?tags=release,stable", null)]
     [InlineData("https://example.com/feed.xml?tags=release,stable Example feed", "Example feed")]
+    [InlineData("https://example.com/feed.xml?tags=release,stable ,Example feed", "Example feed")]
+    [InlineData("https://example.com/feed.xml?tags=release,stable\t, Example feed", "Example feed")]
+    [InlineData("https://example.com/feed.xml?tags=release,stable Example, feed", "Example, feed")]
     public void ParseRssSources_PreservesQueryCommasForSingleFeed(string input, string? expectedDisplayName)
     {
         SubscriptionInputParser.RssSource parsed = Assert.Single(SubscriptionInputParser.ParseRssSources(input));
@@ -151,9 +154,10 @@ public class SubscriptionInputParserTests
     }
 
     [Theory]
-    [InlineData("https://example.com/feed.xml?tags=release,stable")]
-    [InlineData("https://example.com/feed.xml?tags=release,stable Example feed")]
-    public void ParseRssSources_PreservesQueryCommasInMultilineInput(string firstSource)
+    [InlineData("https://example.com/feed.xml?tags=release,stable", null)]
+    [InlineData("https://example.com/feed.xml?tags=release,stable Example feed", "Example feed")]
+    [InlineData("https://example.com/feed.xml?tags=release,stable ,Example feed", "Example feed")]
+    public void ParseRssSources_PreservesQueryCommasInMultilineInput(string firstSource, string? expectedDisplayName)
     {
         IReadOnlyList<SubscriptionInputParser.RssSource> parsed = SubscriptionInputParser.ParseRssSources(
             $"{firstSource}\nhttps://example.org/atom.xml");
@@ -161,6 +165,7 @@ public class SubscriptionInputParserTests
         Assert.Equal(
             ["https://example.com/feed.xml?tags=release,stable", "https://example.org/atom.xml"],
             parsed.Select(source => source.Url));
+        Assert.Equal(expectedDisplayName, parsed[0].DisplayName);
     }
 
     [Fact]
