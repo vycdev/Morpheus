@@ -827,7 +827,7 @@ public class MiscModule(CommandService commands, IServiceProvider serviceProvide
     [RateLimit(3, 10)]
     public async Task GetBotInviteLink()
     {
-        string inviteUrl = Env.Variables["BOT_INVITE_URL"];
+        string inviteUrl = Env.Get("BOT_INVITE_URL", string.Empty);
         if (string.IsNullOrWhiteSpace(inviteUrl))
         {
             await ReplyAsync("Bot invite link is not configured.");
