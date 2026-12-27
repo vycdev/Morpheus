@@ -375,6 +375,22 @@ public class MiscModule(CommandService commands, IServiceProvider serviceProvide
     [RateLimit(3, 10)]
     public async Task Info()
     {
+        (string Key, string Label)[] linkSettings =
+        [
+            ("WEBSITE", "Website"),
+            ("GITHUB_REPO_URL", "GitHub Repository"),
+            ("BOT_INVITE_URL", "Invite Link"),
+            ("BOT_SUPPORT_SERVER_URL", "Support Discord Server")
+        ];
+        List<string> links = [];
+        foreach (var (key, label) in linkSettings)
+        {
+            string url = Env.Get(key, string.Empty);
+            if (url.Length > 0)
+                links.Add($"[{label}]({url})");
+        }
+
+        string linksSection = links.Count > 0 ? $"**Links:**\n{string.Join('\n', links)}\n\n" : string.Empty;
         EmbedBuilder builder = new()
         {
             Color = Colors.Blue,
@@ -383,13 +399,7 @@ public class MiscModule(CommandService commands, IServiceProvider serviceProvide
             A multi-purpose Discord bot written in C# using Discord.Net.
             **Warning:** Might contain traces of sentience and Codify!
 
-            **Links:**
-            [Website]({Env.Variables["WEBSITE"]})
-            [GitHub Repository]({Env.Variables["GITHUB_REPO_URL"]}) 
-            [Invite Link]({Env.Variables["BOT_INVITE_URL"]})
-            [Support Discord Server]({Env.Variables["BOT_SUPPORT_SERVER_URL"]})
-
-            -# Version: v{Utils.GetAssemblyVersion()}
+            {linksSection}-# Version: v{Utils.GetAssemblyVersion()}
             """,
             ThumbnailUrl = Context.Client.CurrentUser.GetAvatarUrl(),
             Footer = BuildInfoFooter()
