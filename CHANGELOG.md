@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Show the bot information in `info` even when its link settings are missing or blank.
 - Reply with a configuration message when `botinvite` has no invite URL.
 - Recognize the `URL ,Display name` separator after RSS feed URLs with query strings while preserving commas inside the URL.
 - Reject UBI donations with fractions of a cent so the donor's debit matches the credit to the pool.
